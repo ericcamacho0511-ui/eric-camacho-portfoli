@@ -8,9 +8,9 @@ interface Props {
 const { locale, overlay = false } = Astro.props;
 
 const links = [
-  { href: `/${locale}/work`, label: t(ui.nav.work, locale), display: true },
-  { href: `/${locale}/about`, label: t(ui.nav.about, locale), display: true },
-  { href: `/${locale}/contact`, label: t(ui.nav.contact, locale), display: true },
+  { href: `/${locale}/work/`, label: t(ui.nav.work, locale), display: true },
+  { href: `/${locale}/about/`, label: t(ui.nav.about, locale), display: true },
+  { href: `/${locale}/contact/`, label: t(ui.nav.contact, locale), display: true },
 ];
 
 const currentPath = Astro.url.pathname;

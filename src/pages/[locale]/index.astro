@@ -23,6 +23,8 @@ const personLd = {
   "@type": "Person",
   "@id": new URL("/#person", Astro.site).href,
   name: "Èric Camacho",
+  // How most people type it in the search box, without the accent.
+  alternateName: "Eric Camacho",
   url: new URL(`/${locale}/`, Astro.site).href,
   image: new URL("/images/about/eric.jpg", Astro.site).href,
   jobTitle: jobTitles[locale],
@@ -76,7 +78,7 @@ const personLd = {
           const alt = stillAlt(project.data, locale);
           const useSlider = !bgVideo && stills.length > 1;
           return (
-            <a href={`/${locale}/work/${project.id}`} class="slide reel-section">
+            <a href={`/${locale}/work/${project.id}/`} class="slide reel-section">
               {bgVideo ? (
                 <video
                   class="reel-bg"

@@ -55,7 +55,7 @@ const navLabels = Object.fromEntries(
     });
 
     // The nav was rendered in the default locale — point it at the chosen one.
-    var paths = ["/work", "/about", "/contact"];
+    var paths = ["/work/", "/about/", "/contact/"];
     document.querySelectorAll(".nav .links a").forEach(function (a, i) {
       a.textContent = navLabels[loc][i];
       a.setAttribute("href", "/" + loc + paths[i]);

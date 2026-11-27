@@ -2,7 +2,7 @@
 title: "41 segundos"
 type: "Spot"
 role: "Producer"
-director: "David Baidosera"
+director: "David Valldosera"
 artist: "41/2002"
 year: 2026
 cover: "/images/41-segundos/cover.jpg"

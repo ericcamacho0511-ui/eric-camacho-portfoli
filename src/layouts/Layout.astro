@@ -19,6 +19,8 @@ interface Props {
   overlayNav?: boolean;
   // Which page-shaped loading skeleton to show while the page first loads.
   skeleton?: "home" | "work" | "project" | "about" | "contact" | "notfound";
+  // Width / height of a project page's opening video, so its skeleton matches.
+  mediaRatio?: number;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   noFooter = false,
   overlayNav = false,
   skeleton = "project",
+  mediaRatio,
 } = Astro.props;
 
 const pageTitle = fullTitle ?? `${title} - Èric Camacho`;
@@ -155,7 +158,7 @@ const ogLocales: Record<Locale, string> = { ca: "ca_ES", es: "es_ES", en: "en_US
     <ClientRouter />
   </head>
   <body>
-    <BootSkeleton variant={skeleton} />
+    <BootSkeleton variant={skeleton} mediaRatio={mediaRatio} />
     <Nav locale={locale} overlay={overlayNav} />
     <main>
       <slot />

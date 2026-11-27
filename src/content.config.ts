@@ -18,7 +18,7 @@ const work = defineCollection({
     // (one or more names per photo). The project page swaps the credit line to
     // match whichever photo the slider is showing.
     stillDirectors: z.array(z.array(z.string())).optional(),
-    artist: z.string().optional(), // for music videos: who it was made for — shown in the browser tab title
+    artist: z.string().optional(), // music videos and spots: who it was made for — shown on the page and in the tab title
     year: z.number(),
     video: z.string().optional(), // YouTube/Vimeo URL — omit if none yet
     // Only set these if the video is NOT standard landscape (e.g. a vertical
@@ -37,6 +37,13 @@ const work = defineCollection({
     heroVideo: z.string().optional(),
     heroVideoAspectW: z.number().optional(),
     heroVideoAspectH: z.number().optional(),
+    // Short pieces that should start by themselves: heroVideo then plays muted
+    // on a loop with a "sound on" button that restarts it from the top.
+    heroAutoplay: z.boolean().default(false),
+    // First frame of heroVideo, when it differs from "cover" (avoids a jump).
+    heroPoster: z.string().optional(),
+    // Where the piece was officially published, linked under the player.
+    instagram: z.string().url().optional(),
     poster: z.string().optional(), // official key art/poster — shown beside the synopsis, kept separate from "stills"
     credits: z.string().optional(), // an end-credits still or clip (.mp4) — shown in the same slot as "poster"
     // Max width (px) for that poster/credits slot. Default (440) suits a

@@ -57,10 +57,17 @@ const { locale } = Astro.params as { locale: Locale };
     margin-top: 2.5rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    font-size: 1.4rem;
+    gap: 1.25rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
     line-height: 1.55;
     font-weight: 400;
+  }
+
+  /* Running text fills its column: the headline wrapping inherited from
+     .font-display would cut the lines short. The flex gap spaces them. */
+  .bio p {
+    margin: 0;
+    text-wrap: pretty;
   }
 
   /* Portrait tablets are too narrow to hold the photo and a readable bio

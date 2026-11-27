@@ -44,6 +44,9 @@ const {
   heroVideo,
   heroVideoAspectW,
   heroVideoAspectH,
+  heroAutoplay,
+  heroPoster,
+  instagram,
   poster,
   credits,
   asideWidth,
@@ -86,9 +89,17 @@ function capStyle(w: number | undefined, h: number | undefined) {
 }
 const bgVideoStyle = capStyle(bgVideoAspectW, bgVideoAspectH);
 const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
+const [openerW, openerH] = video
+  ? [videoAspectW, videoAspectH]
+  : heroVideo
+    ? [heroVideoAspectW, heroVideoAspectH]
+    : bgVideo
+      ? [bgVideoAspectW, bgVideoAspectH]
+      : [];
+const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
 ---
 
-<Layout skeleton="project" title={pageTitle} description={description} image={`/og/${entry.id}.jpg`} locale={locale}>
+<Layout skeleton="project" mediaRatio={mediaRatio} title={pageTitle} description={description} image={`/og/${entry.id}.jpg`} locale={locale}>
   <article>
     <header class="wrap head">
       <p class="eyebrow">
@@ -107,6 +118,34 @@ const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
       {
         video ? (
           <VideoEmbed url={video} title={title} aspectW={videoAspectW} aspectH={videoAspectH} />
+        ) : heroVideo && heroAutoplay ? (
+          <div class="player" style={`max-width: min(100%, calc(85vh * ${mediaRatio}))`}>
+            <div class="player-frame" style={`aspect-ratio: ${mediaRatio}`}>
+              <video
+                class="player-video"
+                src={heroVideo}
+                poster={heroPoster ?? cover}
+                aria-label={title}
+                preload="auto"
+                autoplay
+                muted
+                loop
+                playsinline
+                data-player
+                data-boot-wait
+              />
+              <button type="button" class="player-sound" data-sound>
+                {t(ui.project.soundOn, locale)}
+              </button>
+            </div>
+            {instagram && (
+              <p class="player-foot">
+                <a href={instagram} target="_blank" rel="noopener noreferrer" class="link-underline">
+                  {t(ui.project.onInstagram, locale)}
+                </a>
+              </p>
+            )}
+          </div>
         ) : heroVideo ? (
           <video
             class="hero-video"
@@ -169,7 +208,13 @@ const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
             <div class="body-text">
               <div class="synopsis-block">
                 <p class="eyebrow">{t(ui.project.synopsis, locale)}</p>
-                <p class="synopsis-text font-display">{t(synopsis, locale)}</p>
+                {t(synopsis, locale)
+                  .split("\n")
+                  .map((paragraph, i, all) => (
+                    <p class="synopsis-text font-display" class:list={[{ lead: i === 0 && all.length > 1 }]}>
+                      {paragraph}
+                    </p>
+                  ))}
               </div>
             </div>
           )}
@@ -266,8 +311,43 @@ const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
       );
     });
 
+    // A short piece that plays by itself, silently, until someone asks for
+    // sound — then it starts again from the top with the usual controls.
+    document.querySelectorAll<HTMLVideoElement>("video[data-player]").forEach((video) => {
+      if (video.dataset.playerBound) return;
+      video.dataset.playerBound = "true";
+      const button = video.parentElement?.querySelector<HTMLButtonElement>("[data-sound]");
+
+      // Hand over to the browser's own controls (sound on, no loop).
+      const showControls = () => {
+        video.muted = false;
+        video.loop = false;
+        video.controls = true;
+        if (button) button.hidden = true;
+      };
+      const playWithSound = () => {
+        if (video.controls) return;
+        showControls();
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      };
+      button?.addEventListener("click", playWithSound);
+      video.addEventListener("click", playWithSound);
+
+      // Reduced motion, or a phone that refuses to autoplay (low-power mode):
+      // no silent loop, just a normal player to press.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        showControls();
+      } else {
+        video.muted = true;
+        video.play().catch((error) => {
+          if (error?.name === "NotAllowedError") showControls();
+        });
+      }
+    });
+
     // Muted autoplay loops (the project's background clip, and a credits
-    // clip shown beside the note) shouldn't run for anyone who's asked the
+    // clip in the stills grid) shouldn't run for anyone who's asked the
     // OS for reduced motion — pause them back to their poster frame.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.querySelectorAll<HTMLVideoElement>("video[autoplay]").forEach((video) => {
@@ -475,10 +555,85 @@ const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
     text-transform: none;
     margin-top: 1.25rem;
     font-size: 1.15rem;
-    font-style: italic;
-    line-height: 1.5;
+    line-height: 1.55;
     font-weight: 400;
     color: var(--fg-muted);
+    text-wrap: pretty;
+  }
+
+  .synopsis-text + .synopsis-text {
+    margin-top: 0.9rem;
+  }
+
+  /* A synopsis written in paragraphs opens with its headline sentence. */
+  .synopsis-text.lead {
+    font-size: 1.4rem;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+
+  /* The self-playing piece: the picture, a sound button over it, and the
+     link to where it was published, aligned to the picture's edge. */
+  .player {
+    margin: 0 auto;
+  }
+
+  .player-frame {
+    position: relative;
+    width: 100%;
+    background: #000;
+  }
+
+  .player-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+  }
+
+  /* Top corner: the page header pushes the bottom of the picture below the
+     first screen, and the button has to be seen on arrival. */
+  .player-sound {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid rgba(242, 242, 239, 0.55);
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.95rem;
+    text-transform: lowercase;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .player-sound:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .player-foot {
+    margin: 0.75rem 0 0;
+    padding: 0 var(--gutter);
+    text-align: right;
+    font-size: 0.95rem;
+  }
+
+  .player-foot a {
+    text-decoration: none;
+    background-size: 100% 1px;
+  }
+
+  @media (min-width: 1000px) {
+    .player-foot {
+      padding: 0;
+    }
   }
 
   /* The official poster spans the full height of the synopsis beside it. */
@@ -548,6 +703,13 @@ const heroVideoStyle = capStyle(heroVideoAspectW, heroVideoAspectH);
 
     .slider-nav {
       font-size: 2rem;
+    }
+
+    .player-sound {
+      right: 0.6rem;
+      top: 0.6rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
     }
   }
 </style>

@@ -50,6 +50,8 @@ export const ui = {
     directedBy: { ca: "Dirigit per", es: "Dirigido por", en: "Directed by" },
     and: { ca: "i", es: "y", en: "and" },
     producedBy: { ca: "produït per", es: "producido por", en: "produced by" },
+    soundOn: { ca: "Activa el so", es: "Activar sonido", en: "Sound on" },
+    onInstagram: { ca: "Veure-ho a Instagram", es: "Ver en Instagram", en: "Watch on Instagram" },
     stillFrom: { ca: "Fotograma de", es: "Fotograma de", en: "Still from" },
     dir: { ca: "Dir.", es: "Dir.", en: "Dir." },
     backToWork: { ca: "← Tornar a treballs", es: "← Volver a trabajos", en: "← Back to work" },
@@ -83,9 +85,9 @@ export const ui = {
   contact: {
     eyebrow: { ca: "Contacte", es: "Contacto", en: "Contact" },
     metaDescription: {
-      ca: "Contacta amb Èric Camacho, productor audiovisual a Barcelona: correu electrònic, telèfon i Instagram.",
-      es: "Contacta con Èric Camacho, productor audiovisual en Barcelona: correo electrónico, teléfono e Instagram.",
-      en: "Get in touch with Èric Camacho, an audiovisual producer in Barcelona: email, phone and Instagram.",
+      ca: "Contacta amb Èric Camacho, productor audiovisual a Barcelona: correu electrònic i Instagram.",
+      es: "Contacta con Èric Camacho, productor audiovisual en Barcelona: correo electrónico e Instagram.",
+      en: "Get in touch with Èric Camacho, an audiovisual producer in Barcelona: email and Instagram.",
     },
     heading: { ca: "Parlem.", es: "Hablemos.", en: "Let’s talk." },
   },
@@ -205,7 +207,7 @@ export function projectDescription(p: ProjectInfo & { synopsis?: Dict }, locale:
 
   const room = MAX_DESCRIPTION - head.length - 1;
   if (room < 40) return head;
-  const text = t(p.synopsis, locale);
+  const text = t(p.synopsis, locale).replace(/\s*\n\s*/g, " ");
   const fitted = text.length <= room ? text : `${text.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
   return `${head} ${fitted}`;
 }

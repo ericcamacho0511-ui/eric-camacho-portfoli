@@ -223,6 +223,29 @@ const personLd = {
     let activeIndex = 0;
     const releaseTimers = new Map<number, number>();
 
+    // Whatever slide is on screen should be moving. A browser can stop it behind
+    // our back (tab or app switched, a phone in low-power mode that refuses to
+    // autoplay), so ask again when the page is back and on the first touch.
+    const resume = () => {
+      if (reduceMotion || document.hidden) return;
+      const video = videoOf(activeIndex);
+      if (video?.paused) video.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("focus", resume);
+    stage.addEventListener("touchend", resume, { passive: true });
+    stage.addEventListener("pointerdown", resume, { passive: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        document.removeEventListener("visibilitychange", resume);
+        window.removeEventListener("pageshow", resume);
+        window.removeEventListener("focus", resume);
+      },
+      { once: true },
+    );
+
     if (!reduceMotion) {
       videoOf(0)?.play().catch(() => {});
       warm(1);

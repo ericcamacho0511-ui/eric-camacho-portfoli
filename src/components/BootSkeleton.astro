@@ -9,8 +9,9 @@
 // Layout.astro), so without JavaScript the page simply shows as normal.
 interface Props {
   variant?: "home" | "work" | "project" | "about" | "contact" | "notfound";
+  mediaRatio?: number;
 }
-const { variant = "project" } = Astro.props;
+const { variant = "project", mediaRatio = 16 / 9 } = Astro.props;
 
 // A running index: each block's shimmer and exit are offset from the last one,
 // which makes the highlight roll through the page instead of flashing it.
@@ -46,7 +47,7 @@ const times = (count: number) => Array.from({ length: count });
           <span class="sk sk-cue" style={i()} />
         </div>
         <div class="boot-rail">
-          {times(6).map(() => <span class="sk sk-tick" style={i()} />)}
+          {times(7).map(() => <span class="sk sk-tick" style={i()} />)}
         </div>
       </>
     )
@@ -83,7 +84,7 @@ const times = (count: number) => Array.from({ length: count });
           <span class="sk sk-rule" style={i()} />
           <span class="sk sk-credit" style={i()} />
         </div>
-        <span class="sk boot-media" style={i()} />
+        <span class="sk boot-media" style={`${i()};--ratio:${mediaRatio}`} />
       </>
     )
   }
@@ -109,7 +110,6 @@ const times = (count: number) => Array.from({ length: count });
           <div class="wrap boot-low">
             <span class="sk sk-big" style={`${i()};width:74%`} />
             <span class="sk sk-big" style={`${i()};width:44%`} />
-            <span class="sk sk-big" style={`${i()};width:36%`} />
             <span class="sk sk-small" style={i()} />
           </div>
         </div>
@@ -473,8 +473,8 @@ const times = (count: number) => Array.from({ length: count });
   }
 
   .boot-media {
-    width: min(100%, calc(85vh * 16 / 9));
-    aspect-ratio: 16 / 9;
+    width: min(100%, calc(85vh * var(--ratio, 1.7778)));
+    aspect-ratio: var(--ratio, 1.7778);
     margin: 0 auto;
   }
 

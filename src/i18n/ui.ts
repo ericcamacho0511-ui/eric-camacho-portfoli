@@ -31,9 +31,9 @@ export const ui = {
   work: {
     eyebrow: { ca: "Treballs", es: "Trabajos", en: "Work" },
     heading: {
-      ca: "Tot, en un sol lloc.",
-      es: "Todo, en un solo lugar.",
-      en: "Everything, in one place.",
+      ca: "El que he produït.",
+      es: "Lo que he producido.",
+      en: "What I've produced.",
     },
     metaDescription: {
       ca: "Curtmetratges, videoclips i fotollibres produïts per Èric Camacho, productor audiovisual a Barcelona.",

@@ -60,6 +60,20 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
     padding: 1.75rem 0;
   }
 
+  /* On the plain pages the menu stays with you and goes translucent: what
+     scrolls underneath blurs behind it. Phones keep it in the flow — wrapped
+     onto two rows it would cover too much of a small screen. */
+  @media (min-width: 601px) {
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.72);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+
   .nav-inner {
     display: flex;
     align-items: center;
@@ -68,12 +82,19 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
   }
 
   .wordmark {
+    position: relative;
     display: inline-block;
     font-family: var(--font-display);
     font-size: 1.5rem;
     text-decoration: none;
     letter-spacing: -0.01em;
-    transition: opacity 0.15s ease;
+    transition: opacity 0.15s var(--ease);
+  }
+
+  .wordmark::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem -0.5rem;
   }
 
   .wordmark:hover {
@@ -111,12 +132,20 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
   }
 
   .lang-link {
+    position: relative;
     display: inline-block;
     text-decoration: none;
     color: var(--fg-muted);
     transition:
-      color 0.15s ease,
-      transform 0.15s ease;
+      color 0.15s var(--ease),
+      transform 0.15s var(--ease);
+  }
+
+  /* The letters are about 15px wide; the pressable area around them is not. */
+  .lang-link::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
   }
 
   .lang-link:hover {
@@ -146,6 +175,8 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
     right: 0;
     z-index: 30;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   @media (max-width: 600px) {

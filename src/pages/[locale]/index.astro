@@ -440,7 +440,7 @@ const personLd = {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s ease;
+    transition: transform 0.7s var(--ease);
   }
 
   .reel-section:hover .reel-bg {
@@ -456,7 +456,7 @@ const personLd = {
     position: absolute;
     min-height: 0;
     opacity: 0;
-    transition: opacity 1.2s ease;
+    transition: opacity 1.2s var(--ease);
   }
 
   .reel-slider .slide.is-active {
@@ -542,8 +542,8 @@ const personLd = {
     opacity: 0;
     transform: translateX(6px);
     transition:
-      opacity 0.25s ease,
-      transform 0.25s ease;
+      opacity 0.2s var(--ease),
+      transform 0.2s var(--ease);
   }
 
   .rail-tick {
@@ -553,8 +553,8 @@ const personLd = {
     background: currentColor;
     opacity: 0.55;
     transition:
-      width 0.3s ease,
-      opacity 0.3s ease;
+      width 0.3s var(--ease),
+      opacity 0.3s var(--ease);
   }
 
   .rail-item:hover .rail-label,
@@ -586,6 +586,13 @@ const personLd = {
 
     .rail-label {
       display: none;
+    }
+
+    /* Seven ticks a fingertip has to tell apart: each one gets a pressable
+       box about 46 x 27, the tick itself stays where it was. */
+    .rail-item {
+      padding: 0.8rem 0.9rem;
+      margin: 0 -0.9rem;
     }
 
     .reel-content {

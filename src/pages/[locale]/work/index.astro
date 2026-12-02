@@ -235,7 +235,7 @@ const otherExperience: { title: string; role: string; director: string; year: nu
     display: block;
     width: 100%;
     height: auto;
-    transition: transform 0.6s ease;
+    transition: transform 0.6s var(--ease);
   }
 
   .card-frame video {
@@ -256,8 +256,8 @@ const otherExperience: { title: string; role: string; director: string; year: nu
     object-fit: cover;
     opacity: 0;
     transition:
-      opacity 1s ease,
-      transform 0.6s ease;
+      opacity 1s var(--ease),
+      transform 0.6s var(--ease);
   }
 
   .card-frame .card-extra.is-active {

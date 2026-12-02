@@ -441,7 +441,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     height: 100%;
     object-fit: contain;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.5s var(--ease);
   }
 
   .slide.is-active {
@@ -462,8 +462,8 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     cursor: pointer;
     opacity: 0.55;
     transition:
-      opacity 0.2s ease,
-      background-color 0.2s ease;
+      opacity 0.2s var(--ease),
+      background-color 0.2s var(--ease);
   }
 
   .slider-nav:hover {
@@ -598,24 +598,33 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     position: absolute;
     right: 1rem;
     top: 1rem;
-    padding: 0.65rem 1.1rem;
-    border: 1px solid rgba(242, 242, 239, 0.55);
-    background: rgba(0, 0, 0, 0.6);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid rgba(242, 242, 239, 0.28);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
     color: var(--fg);
     font: inherit;
     font-size: 0.95rem;
     text-transform: lowercase;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      transform 0.2s var(--ease);
   }
 
   .player-sound:hover {
     background: var(--fg);
     color: var(--bg);
+  }
+
+  .player-sound:active {
+    transform: scale(0.97);
   }
 
   .player-foot {
@@ -708,7 +717,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     .player-sound {
       right: 0.6rem;
       top: 0.6rem;
-      padding: 0.45rem 0.75rem;
+      padding: 0 1rem;
       font-size: 0.8rem;
     }
   }

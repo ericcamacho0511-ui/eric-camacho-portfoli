@@ -51,6 +51,7 @@ const {
   credits,
   asideWidth,
   synopsis,
+  synopsisLabel,
   stills,
 } = entry.data;
 
@@ -207,7 +208,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
           {synopsis && (
             <div class="body-text">
               <div class="synopsis-block">
-                <p class="eyebrow">{t(ui.project.synopsis, locale)}</p>
+                <p class="eyebrow">{t(synopsisLabel ?? ui.project.synopsis, locale)}</p>
                 {t(synopsis, locale)
                   .split("\n")
                   .map((paragraph, i, all) => (

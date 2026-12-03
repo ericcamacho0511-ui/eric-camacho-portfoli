@@ -51,6 +51,9 @@ const work = defineCollection({
     // reach full column height without being capped small.
     asideWidth: z.number().optional(),
     synopsis: localizedString.optional(), // short, spoiler-light premise
+    // The small label above that text. Defaults to "Synopsis"; set it when the
+    // text isn't one (e.g. a spot for a campaign).
+    synopsisLabel: localizedString.optional(),
     stills: z.array(z.string()).default([]), // gallery images — also used as the homepage slider for photo-only projects
     featured: z.boolean().default(false), // show on the homepage hero
     order: z.number().default(0), // controls display order (lower = earlier)

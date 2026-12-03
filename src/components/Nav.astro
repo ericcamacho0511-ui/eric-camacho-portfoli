@@ -56,22 +56,21 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
 </header>
 
 <style>
+  /* A slim bar: about 50px on a computer, 60px on a phone (two rows there).
+     BootSkeleton.astro draws the same height while the page loads. */
   .nav {
-    padding: 1.75rem 0;
+    padding: 0.7rem 0;
   }
 
-  /* On the plain pages the menu stays with you and goes translucent: what
-     scrolls underneath blurs behind it. Phones keep it in the flow — wrapped
-     onto two rows it would cover too much of a small screen. */
-  @media (min-width: 601px) {
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(0, 0, 0, 0.72);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
-    }
+  /* On the plain pages the menu stays with you, on every screen, and goes
+     translucent: what scrolls underneath blurs behind it. */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
   }
 
   .nav-inner {
@@ -86,6 +85,7 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
     display: inline-block;
     font-family: var(--font-display);
     font-size: 1.5rem;
+    line-height: 1.15;
     text-decoration: none;
     letter-spacing: -0.01em;
     transition: opacity 0.15s var(--ease);
@@ -145,7 +145,7 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
   .lang-link::after {
     content: "";
     position: absolute;
-    inset: -0.75rem -0.5rem;
+    inset: -0.65rem -0.5rem;
   }
 
   .lang-link:hover {
@@ -180,9 +180,17 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
   }
 
   @media (max-width: 600px) {
+    .nav {
+      padding: 0.5rem 0;
+    }
+
     .nav-inner {
       flex-wrap: wrap;
-      row-gap: 0.85rem;
+      row-gap: 0.25rem;
+    }
+
+    .wordmark {
+      font-size: 1.3rem;
     }
 
     .nav-right {
@@ -194,6 +202,13 @@ const langHref = (l: Locale) => (isNotFound ? `/${l}/` : switchLocalePath(curren
     .links {
       gap: 1.25rem;
       font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    /* The two rows are close together, so each link's pressable area reaches
+       mostly downwards and sideways instead of into the row above. */
+    .links a::after {
+      inset: -0.2rem -0.4rem -0.6rem;
     }
   }
 </style>

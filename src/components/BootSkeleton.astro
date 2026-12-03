@@ -237,8 +237,10 @@ const times = (count: number) => Array.from({ length: count });
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 1.75rem;
-    padding-bottom: 1.75rem;
+    /* The same slim bar as the real menu (Nav.astro): 50px, 60px on a phone. */
+    min-height: 3.125rem;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .sk-mark {
@@ -279,7 +281,9 @@ const times = (count: number) => Array.from({ length: count });
   @media (max-width: 600px) {
     .boot-nav {
       flex-wrap: wrap;
-      row-gap: 0.85rem;
+      align-content: center;
+      row-gap: 0.4rem;
+      min-height: 3.8rem;
     }
 
     .boot-right {

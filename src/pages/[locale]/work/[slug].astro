@@ -360,9 +360,17 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
 </script>
 
 <style>
+  /* One rhythm for the whole page: 1.5rem between the blocks of the header,
+     2rem between the page's sections, 1rem between pictures. */
   .head {
-    padding-top: 3rem;
-    padding-bottom: 2.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* The small section labels (type · year, synopsis, stills) sit right on
+     the thing they name — no extra paragraph margin above or below. */
+  .eyebrow {
+    margin: 0;
   }
 
   .title {
@@ -384,8 +392,8 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
      title by a hairline like a billing line on a poster. */
   .credit {
     text-transform: none;
-    margin-top: 1.75rem;
-    padding-top: 1.1rem;
+    margin: 1.25rem 0 0;
+    padding-top: 0.9rem;
     border-top: 1px solid var(--border);
     font-size: clamp(1.4rem, 2.8vw, 2.1rem);
     font-weight: 600;
@@ -529,12 +537,12 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
   }
 
   .body {
-    padding-top: 3.5rem;
-    padding-bottom: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 3rem;
+    gap: 2rem;
   }
 
   .body-text {
@@ -542,7 +550,8 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     max-width: 800px;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    justify-content: center;
+    gap: 2rem;
   }
 
   /* Only narrow the text column when there's a poster to balance it
@@ -553,7 +562,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
 
   .synopsis-text {
     text-transform: none;
-    margin-top: 1.25rem;
+    margin: 1.25rem 0 0;
     font-size: 1.15rem;
     line-height: 1.55;
     font-weight: 400;
@@ -628,7 +637,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
   }
 
   .player-foot {
-    margin: 0.75rem 0 0;
+    margin: 0.5rem 0 0;
     padding: 0 var(--gutter);
     text-align: right;
     font-size: 0.95rem;
@@ -654,26 +663,28 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
     justify-content: center;
   }
 
+  /* A tall poster used to set the height of the whole row and leave a big
+     empty block under a short synopsis; capped, and the text is centred
+     against it (see .body-text). */
   .poster-aside img {
     width: auto;
-    height: 100%;
+    height: auto;
     max-width: 100%;
-    max-height: 100%;
+    max-height: 26rem;
     object-fit: contain;
     display: block;
   }
 
   .stills-block {
-    padding-top: 2.5rem;
-    padding-bottom: 1rem;
+    padding-top: 1.5rem;
   }
 
   .stills {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.75rem;
+    gap: 1rem;
   }
 
   .stills img,
@@ -682,13 +693,12 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
        ratio they were shot (near-square, cinematic widescreen, etc.) and
        forcing them into a fixed box would cut real composition off. The
        end-credits still/clip is the last tile of the same grid. */
-    width: calc((100% - 3.5rem) / 3);
+    width: calc((100% - 2rem) / 3);
     height: auto;
   }
 
   .tail {
-    padding-top: 3rem;
-    padding-bottom: 5rem;
+    padding-top: 1.5rem;
   }
 
   .back {
@@ -700,7 +710,7 @@ const mediaRatio = (openerW ?? 16) / (openerH ?? 9);
   @media (max-width: 900px) {
     .stills img,
     .stills video {
-      width: calc((100% - 1.75rem) / 2);
+      width: calc((100% - 1rem) / 2);
     }
   }
 

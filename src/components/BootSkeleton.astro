@@ -441,8 +441,9 @@ const times = (count: number) => Array.from({ length: count });
   .boot-head {
     display: flex;
     flex-direction: column;
-    padding-top: 3rem;
-    padding-bottom: 2.5rem;
+    /* Same rhythm as the real header ([slug].astro .head). */
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
   }
 
   .sk-eyebrow {
@@ -465,7 +466,7 @@ const times = (count: number) => Array.from({ length: count });
   .sk-rule {
     width: 100%;
     height: 1px;
-    margin-top: 1.75rem;
+    margin-top: 3rem;
     border: 0;
     background: rgba(242, 242, 239, 0.2);
   }
@@ -474,6 +475,17 @@ const times = (count: number) => Array.from({ length: count });
     width: min(30rem, 74%);
     height: calc(clamp(1.4rem, 2.8vw, 2.1rem) * 0.8);
     margin-top: 1.1rem;
+  }
+
+  /* On a phone the credit line wraps onto two lines, so its bar does too. */
+  @media (max-width: 640px) {
+    .sk-rule {
+      margin-top: 2.5rem;
+    }
+
+    .sk-credit {
+      height: calc(clamp(1.4rem, 2.8vw, 2.1rem) * 1.6);
+    }
   }
 
   .boot-media {

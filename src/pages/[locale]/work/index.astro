@@ -292,10 +292,10 @@ const otherExperience: { title: string; role: string; director: string; year: nu
   }
 
   .upcoming {
-    padding-top: 4rem;
-    padding-bottom: 6rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
     border-top: 1px solid var(--border);
-    margin-top: 3rem;
+    margin-top: 1rem;
   }
 
   .upcoming .eyebrow,
@@ -336,9 +336,15 @@ const otherExperience: { title: string; role: string; director: string; year: nu
   }
 
   .other {
-    padding-top: 3rem;
-    padding-bottom: 6rem;
+    padding-top: 2.5rem;
     border-top: 1px solid var(--border);
+  }
+
+  /* The line that closes each list is the next section's (or the footer's)
+     own hairline, so the last row doesn't draw a second one. */
+  .upcoming-list li:last-child,
+  .other-list li:last-child {
+    border-bottom: 0;
   }
 
   .other-list {
